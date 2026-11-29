@@ -111,8 +111,7 @@
         website:'',items:cart.map(function(x){return {type:x.type,qty:x.qty,programming:x.programming,lock:x.lock,destination:x.destination||'',newProfile:!!x.newProfile}})};
       var response=await fetch(config.url+'/functions/v1/order-enquiry',{method:'POST',headers:{'Content-Type':'application/json','apikey':config.publishableKey},body:JSON.stringify(payload)});
       var result=await response.json();if(!response.ok||!result.ok)throw Error(result.error||'Order enquiry was not saved');
-      output.replaceChildren();var h=document.createElement('h3');h.textContent='Enquiry received';var msg=document.createElement('p');msg.textContent='Reference: '+result.orderId+'. No payment has been taken. We will contact you to confirm delivery and payment.';output.append(h,msg);
-      cart=[];store();renderCheckout();updateCount();
+      cart=[];store();updateCount();location.href='enquiry-received.html?ref='+encodeURIComponent(result.orderId);return;
     }catch(err){output.replaceChildren();var error=document.createElement('p');error.textContent='Could not send this enquiry: '+err.message+'. Your basket is preserved. Please try again or contact hello@nuvotap.com.';output.append(error)}
     finally{button.disabled=false;output.scrollIntoView({behavior:'smooth',block:'center'})}
   });
